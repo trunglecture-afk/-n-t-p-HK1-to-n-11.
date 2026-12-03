@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn thi HK1 Toán 11 – Kết nối tri thức</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f7fb;--card:#fff;--tx:#1c2733;--mu:#5d6b7a;--pr:#1f6feb;--pr2:#e8f0fe;--ok:#1a7f4b;--okb:#e2f6ea;--no:#c62828;--nob:#fdeaea;--bd:#dbe3ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101820;--card:#18222d;--tx:#e8eef5;--mu:#9aa9b8;--pr:#5b9dff;--pr2:#1e2f47;--ok:#5fd18f;--okb:#17352a;--no:#ff8a80;--nob:#3a1f1f;--bd:#2c3a49}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#1f6feb,#6a4cff);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
+input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;font-size:1rem;background:var(--bg);color:var(--tx);margin:8px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px}
+button.p{background:var(--pr);color:#fff;border-color:var(--pr)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.chs button{text-align:left;line-height:1.35}.chs button.on{background:var(--pr2);border-color:var(--pr)}
+.chs small{color:var(--mu);display:block}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button.on{background:var(--pr);color:#fff}
+h3{margin:.2em 0 .4em}.th li{margin:6px 0}.f{background:var(--pr2);border-radius:8px;padding:2px 8px;font-family:Cambria,"Times New Roman",serif;font-size:1.05em}
+.q{margin:14px 0;padding-bottom:12px;border-bottom:1px dashed var(--bd)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no)}
+.ex{margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--pr2);font-size:.93rem}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:18px 12px 28px}
+.hide{display:none}.lb{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;cursor:pointer}.lb input,.tf input{margin:0 4px 0 0;width:auto}.tf label{white-space:nowrap;cursor:pointer}
+.tmr{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--pr);color:#fff;text-align:center;font-weight:700;font-size:1.15rem;padding:8px;border-radius:10px;margin-bottom:10px}.tmr.lw{background:var(--no)}h4{margin:20px 0 6px;color:var(--pr)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin:8px 0;padding:8px;border:1px solid var(--bd);border-radius:10px}
+.tf{display:flex;gap:6px;flex:none}.tf button{padding:6px 10px}
+.sa{display:flex;gap:8px;margin-top:6px}.sa input{margin:0;max-width:200px}
+button.okb{background:var(--okb);border-color:var(--ok)}button.nob{background:var(--nob);border-color:var(--no)}input.okb{border-color:var(--ok)}input.nob{border-color:var(--no)}
+@media(max-width:520px){.row{flex-direction:column}}
+</style></head><body>
+<header><div class="wrap" style="padding:0"><h1>📐 Ôn thi Học kỳ 1 – Toán 11</h1><p>Sách Kết nối tri thức với cuộc sống</p><p><b>Trường THPT Trần Phú – tỉnh Phú Thọ</b></p></div></header>
+<div class="wrap">
+<div id="login" class="card">
+<h3>Đăng nhập để bắt đầu ôn tập</h3>
+<p style="color:var(--mu);margin:0">Nhập họ tên và lớp để lưu tiến độ học tập của em trên thiết bị này.</p>
+<input id="nm" placeholder="Họ và tên (ví dụ: Nguyễn Văn A)" autocomplete="name" onblur="this.value=fixName(this.value)">
+<small style="color:var(--mu)">Viết có dấu, viết hoa chữ cái đầu mỗi từ. Trang sẽ tự chuẩn hóa chữ hoa/chữ thường.</small>
+<input id="cl" placeholder="Lớp (ví dụ: 11A)">
+<input id="sc" value="THPT Trần Phú – tỉnh Phú Thọ" placeholder="Trường THPT (ví dụ: THPT Trần Phú – tỉnh Phú Thọ)">
+<button class="p" id="go">Vào ôn tập</button>
+<p id="err" style="color:var(--no);margin:6px 0 0"></p>
+</div>
+<div id="app" class="hide">
+<div class="card top"><div><b id="hi"></b><div style="color:var(--mu);font-size:.9rem" id="tot"></div></div><button id="out">Đăng xuất</button></div>
+<div class="chs" id="chs"></div>
+<div class="tabs"><button id="t1" class="on">📘 Kiến thức</button><button id="t2">✏️ Luyện tập</button><button id="t3">📝 Đề thi thử</button></div>
+<div id="view"></div>
+</div>
+</div>
+<footer>Thiết kế bởi thầy <b>Nguyễn Hữu Trung</b> – THPT Trần Phú – tỉnh Phú Thọ<br>Điện thoại: <a href="tel:0964848989" style="color:inherit">0964848989</a></footer>
+<script>
+const CH=[
+{t:"Chương I",n:"Hàm số lượng giác và phương trình lượng giác",th:[
+"Công thức cơ bản: <span class=f>sin²x + cos²x = 1</span>, <span class=f>tan x = sin x / cos x</span>",
+"Chu kì: sin x, cos x tuần hoàn chu kì <span class=f>2π</span>; tan x, cot x chu kì <span class=f>π</span>. Hàm y = tan(ax) có chu kì π/|a|.",
+"Tập xác định: tan x có <span class=f>x ≠ π/2 + kπ</span>; cot x có <span class=f>x ≠ kπ</span>. Tập giá trị sin, cos: [−1; 1].",
+"sin x = sin α ⇔ <span class=f>x = α + k2π</span> hoặc <span class=f>x = π − α + k2π</span>",
+"cos x = cos α ⇔ <span class=f>x = ± α + k2π</span>; tan x = tan α ⇔ <span class=f>x = α + kπ</span>",
+"Trường hợp đặc biệt: sin x = 0 ⇔ x = kπ; cos x = 0 ⇔ x = π/2 + kπ; cos x = 1 ⇔ x = k2π."],
+q:[
+["Tập xác định của hàm số y = tan x là:",["ℝ \\ {kπ}","ℝ \\ {π/2 + kπ}","ℝ \\ {k2π}","ℝ"],1,"cos x ≠ 0 ⇔ x ≠ π/2 + kπ."],
+["Chu kì tuần hoàn của hàm số y = tan 2x là:",["π","2π","π/2","4π"],2,"Chu kì của tan(ax) là π/|a| = π/2."],
+["Nghiệm của phương trình sin x = 1/2 là:",["x = π/6 + k2π hoặc x = 5π/6 + k2π","x = π/6 + kπ","x = ±π/6 + k2π","x = π/3 + k2π hoặc x = 2π/3 + k2π"],0,"sin x = sin(π/6) ⇒ x = π/6 + k2π hoặc x = π − π/6 + k2π."],
+["Giá trị lớn nhất của hàm số y = 3 sin x − 1 là:",["3","−1","4","2"],3,"sin x ≤ 1 nên y ≤ 3·1 − 1 = 2."],
+["Nghiệm của phương trình tan x = 1 là:",["x = π/4 + k2π","x = π/4 + kπ","x = π/2 + kπ","x = ±π/4 + k2π"],1,"tan x = tan(π/4) ⇔ x = π/4 + kπ."]]},
+{t:"Chương II",n:"Dãy số. Cấp số cộng và cấp số nhân",th:[
+"Dãy số tăng: u<sub>n+1</sub> > u<sub>n</sub> ∀n; dãy số giảm: u<sub>n+1</sub> < u<sub>n</sub> ∀n. Dãy bị chặn khi vừa bị chặn trên vừa bị chặn dưới.",
+"Cấp số cộng (công sai d): <span class=f>u<sub>n</sub> = u<sub>1</sub> + (n−1)d</span>",
+"Tổng n số hạng đầu CSC: <span class=f>S<sub>n</sub> = n(u<sub>1</sub> + u<sub>n</sub>)/2 = n[2u<sub>1</sub> + (n−1)d]/2</span>",
+"Cấp số nhân (công bội q): <span class=f>u<sub>n</sub> = u<sub>1</sub>·q<sup>n−1</sup></span>",
+"Tổng n số hạng đầu CSN (q ≠ 1): <span class=f>S<sub>n</sub> = u<sub>1</sub>(1 − q<sup>n</sup>)/(1 − q)</span>",
+"Ba số a, b, c lập CSC ⇔ a + c = 2b; lập CSN ⇔ ac = b²."],
+q:[
+["Cấp số cộng có u₁ = 2, d = 3. Số hạng u₅ bằng:",["17","14","11","20"],1,"u₅ = 2 + 4·3 = 14."],
+["Cấp số nhân có u₁ = 3, q = 2. Số hạng u₄ bằng:",["12","18","48","24"],3,"u₄ = 3·2³ = 24."],
+["Tổng 10 số hạng đầu của CSC có u₁ = 1, d = 2 là:",["100","90","110","55"],0,"S₁₀ = 10[2·1 + 9·2]/2 = 100."],
+["Dãy số (uₙ) với uₙ = 2n + 1 là dãy:",["Giảm","Tăng","Không đổi","Không tăng, không giảm"],1,"uₙ₊₁ − uₙ = 2 > 0 nên dãy tăng."],
+["Tổng 4 số hạng đầu của CSN có u₁ = 1, q = 3 là:",["13","27","40","81"],2,"S₄ = (3⁴ − 1)/(3 − 1) = 80/2 = 40."]]},
+{t:"Chương III",n:"Số đặc trưng của mẫu số liệu ghép nhóm",th:[
+"Giá trị đại diện của nhóm [a; b): <span class=f>(a + b)/2</span>",
+"Số trung bình: <span class=f>x̄ = (n₁x₁ + n₂x₂ + … + n<sub>k</sub>x<sub>k</sub>)/n</span> (xᵢ là giá trị đại diện, nᵢ là tần số).",
+"Khoảng biến thiên R = đầu mút phải của nhóm cuối − đầu mút trái của nhóm đầu.",
+"Trung vị: <span class=f>M<sub>e</sub> = u<sub>m</sub> + [(n/2 − C)/n<sub>m</sub>]·h</span> với nhóm m là nhóm đầu tiên có tần số tích lũy ≥ n/2.",
+"Mốt: <span class=f>M<sub>o</sub> = u<sub>m</sub> + [(n<sub>m</sub> − n<sub>m−1</sub>)/((n<sub>m</sub> − n<sub>m−1</sub>) + (n<sub>m</sub> − n<sub>m+1</sub>))]·h</span>, nhóm m có tần số lớn nhất.",
+"Tứ phân vị Q₁, Q₂ (= trung vị), Q₃ tính tương tự trung vị với n/4, n/2, 3n/4."],
+q:[
+["Giá trị đại diện của nhóm [10; 20) là:",["10","20","15","30"],2,"(10 + 20)/2 = 15."],
+["Mẫu ghép nhóm: [0;10): 5; [10;20): 10; [20;30): 5. Số trung bình là:",["10","15","20","12,5"],1,"x̄ = (5·5 + 15·10 + 25·5)/20 = 300/20 = 15."],
+["Nhóm đầu là [150; 155), nhóm cuối là [170; 175). Khoảng biến thiên là:",["20","25","15","175"],1,"R = 175 − 150 = 25."],
+["Nhóm chứa trung vị là nhóm:",["Có tần số lớn nhất","Nhóm đầu tiên","Nhóm đầu tiên có tần số tích lũy ≥ n/2","Nhóm cuối cùng"],2,"Đây là điều kiện xác định nhóm chứa trung vị."],
+["Nhóm [20; 30) có tần số 12 (lớn nhất), nhóm trước có tần số 6, nhóm sau có tần số 8. Mốt là:",["26","25","24","27"],0,"Mo = 20 + (12−6)/[(12−6)+(12−8)]·10 = 20 + 6/10·10 = 26."]]},
+{t:"Chương IV",n:"Quan hệ song song trong không gian",th:[
+"Hai đường thẳng chéo nhau: không cùng nằm trong một mặt phẳng (không có điểm chung và không song song).",
+"Qua một điểm nằm ngoài đường thẳng d có <span class=f>duy nhất</span> một đường thẳng song song với d.",
+"Đường thẳng a ∥ (P) ⇔ a không nằm trong (P) và a song song với một đường thẳng nào đó nằm trong (P).",
+"Hai mặt phẳng song song: (P) chứa hai đường thẳng cắt nhau cùng song song với (Q) ⇒ (P) ∥ (Q).",
+"Định lí giao tuyến: hai mặt phẳng cắt nhau lần lượt chứa hai đường thẳng song song thì giao tuyến song song (hoặc trùng) với hai đường thẳng đó.",
+"Định lí Thalès trong không gian: ba mặt phẳng song song chắn trên hai cát tuyến những đoạn thẳng tương ứng tỉ lệ. Phép chiếu song song bảo toàn tính song song và tỉ số độ dài trên cùng một đường thẳng."],
+q:[
+["Hai đường thẳng không có điểm chung và không cùng nằm trong một mặt phẳng thì:",["Song song","Chéo nhau","Cắt nhau","Trùng nhau"],1,"Đó là định nghĩa hai đường thẳng chéo nhau."],
+["Qua một điểm nằm ngoài đường thẳng d, có bao nhiêu đường thẳng song song với d?",["0","2","Vô số","1"],3,"Theo tiên đề, chỉ có duy nhất một đường thẳng."],
+["Đường thẳng a song song với mặt phẳng (P) khi:",["a cắt (P)","a nằm trong (P)","a song song với một đường thẳng nằm trong (P) và a không nằm trong (P)","a vuông góc với (P)"],2,"Đây là điều kiện đủ để đường thẳng song song mặt phẳng."],
+["Hai mặt phẳng phân biệt lần lượt chứa hai đường thẳng song song a, b và cắt nhau theo giao tuyến d. Khi đó:",["d cắt a","d ∥ a ∥ b","d chéo a","d vuông góc b"],1,"Theo định lí giao tuyến của hai mặt phẳng chứa hai đường thẳng song song."],
+["Phép chiếu song song KHÔNG bảo toàn:",["Tính song song","Tỉ số độ dài trên cùng một đường thẳng","Tính thẳng hàng","Độ dài đoạn thẳng"],3,"Phép chiếu song song không bảo toàn độ dài, góc."]]}
+];
+const $=id=>document.getElementById(id);
+let user=null,cur=0,tab=1,P={};
+const safe=(f,d)=>{try{return f()}catch(e){return d}};
+const key=()=>"toan11hk1:"+user.name.toLowerCase()+"|"+user.cls.toLowerCase();
+const load=()=>{P=safe(()=>JSON.parse(localStorage.getItem(key())||"{}"),{})};
+const save=()=>safe(()=>localStorage.setItem(key(),JSON.stringify(P)));
+function start(u){user=u;load();$("login").classList.add("hide");$("app").classList.remove("hide");$("hi").textContent="Xin chào, "+u.name+(u.cls?" – "+u.cls:"")+(u.school?" – "+u.school:"")+" 👋";render()}
+$("go").onclick=()=>{const name=fixName($("nm").value),cls=$("cl").value.trim().toUpperCase(),school=$("sc").value.normalize("NFC").trim().replace(/\s+/g," ");$("nm").value=name;$("cl").value=cls;
+ if(name.split(" ").length<2){$("err").textContent="Vui lòng nhập đầy đủ họ và tên của em (ví dụ: Nguyễn Văn A).";return}
+ safe(()=>localStorage.setItem("toan11hk1:user",JSON.stringify({name,cls,school})));start({name,cls,school})};
+$("nm").onkeydown=$("cl").onkeydown=$("sc").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("out").onclick=()=>{safe(()=>localStorage.removeItem("toan11hk1:user"));location.reload()};
+$("t1").onclick=()=>{tab=1;render()};$("t2").onclick=()=>{tab=2;render()};$("t3").onclick=()=>{tab=3;render()};
+function best(i){return P["d"+i]?P["d"+i].best:null}
+function render(){
+ $("t1").classList.toggle("on",tab==1);$("t2").classList.toggle("on",tab==2);$("t3").classList.toggle("on",tab==3);clearInterval(window.tm);
+ $("chs").style.display=tab==3?"none":"";updChs();if(tab==3){exam();return}const c=CH[cur];
+ if(tab==1){$("view").innerHTML=`<div class="card th"><h3>${c.t}: ${c.n}</h3><ul>${c.th.map(x=>"<li>"+x+"</li>").join("")}</ul><button class="p" onclick="tab=2;render()">Làm bài luyện tập →</button></div>`}
+ else quiz()}
+function updChs(){let done=0;$("chs").innerHTML=CH.map((c,i)=>{const b=best(i);if(b!==null&&b>=8)done++;
+  return `<button class="${i==cur?"on":""}" onclick="cur=${i};render()"><b>${c.t}</b><small>${c.n}</small><small>${b===null?"Chưa làm bài":"Điểm cao nhất: "+b+"/10"}</small></button>`}).join("");
+ $("tot").textContent="Đã nắm vững "+done+"/"+CH.length+" chương (đạt từ 8 điểm)"}
+const T="Mẫu ghép nhóm: [0;10): 4; [10;20): 8; [20;30): 6; [30;40): 2.";
+const EX=[
+{d:[["Cho hàm số y = sin x.",[["Tập xác định của hàm số là ℝ.",1,"sin x xác định với mọi x."],["Hàm số tuần hoàn với chu kì π.",0,"Chu kì nhỏ nhất của sin x là 2π."],["Giá trị lớn nhất của hàm số là 1.",1,"−1 ≤ sin x ≤ 1."],["Hàm số y = sin x là hàm số chẵn.",0,"sin(−x) = −sin x nên là hàm số lẻ."]]],
+["Xét phương trình cos x = 1/2.",[["x = π/3 + k2π là nghiệm.",1,"cos(π/3) = 1/2."],["x = −π/3 + k2π là nghiệm.",1,"cos x = cos α ⇔ x = ±α + k2π."],["Trên đoạn [0; π] phương trình có đúng 2 nghiệm.",0,"Trên [0; π] chỉ có x = π/3."],["Phương trình cos x = 2 có nghiệm.",0,"|cos x| ≤ 1 nên vô nghiệm."]]]],
+ s:[["Số nghiệm của phương trình sin x = 0 trên đoạn [0; 2π] là bao nhiêu?","3","x = 0, π, 2π."],["Giá trị nhỏ nhất của hàm số y = 2cos x + 1 là bao nhiêu?","-1","cos x ≥ −1 nên y ≥ 2(−1) + 1 = −1."],["Số nghiệm của phương trình cos x = −1 trên đoạn [0; 3π] là bao nhiêu?","2","x = π và x = 3π."]]},
+{d:[["Cho cấp số cộng (uₙ) có u₁ = 5, công sai d = −2.",[["u₂ = 3.",1,"u₂ = 5 − 2 = 3."],["u₅ = −3.",1,"u₅ = 5 + 4·(−2) = −3."],["(uₙ) là dãy số tăng.",0,"d < 0 nên dãy giảm."],["S₄ = 8.",1,"5 + 3 + 1 + (−1) = 8."]]],
+["Cho cấp số nhân (uₙ) có u₁ = 2, công bội q = 3.",[["u₂ = 6.",1,"u₂ = 2·3 = 6."],["u₃ = 18.",1,"u₃ = 2·3² = 18."],["u₄ = 48.",0,"u₄ = 2·3³ = 54."],["S₃ = 26.",1,"2 + 6 + 18 = 26."]]]],
+ s:[["Cấp số cộng có u₁ = 4, d = 3. Tính u₁₀.","31","u₁₀ = 4 + 9·3 = 31."],["Cấp số nhân có u₁ = 1, q = −2. Tính u₅.","16","u₅ = 1·(−2)⁴ = 16."],["Tổng của 20 số tự nhiên lẻ đầu tiên bằng bao nhiêu?","400","CSC u₁ = 1, d = 2: S₂₀ = 20·(2 + 19·2)/2 = 400."]]},
+{d:[[T,[["Cỡ mẫu là n = 20.",1,"4 + 8 + 6 + 2 = 20."],["Khoảng biến thiên của mẫu là 40.",1,"R = 40 − 0 = 40."],["Giá trị đại diện của nhóm [20; 30) là 25.",1,"(20 + 30)/2 = 25."],["Số trung bình của mẫu bằng 17.",0,"x̄ = (5·4 + 15·8 + 25·6 + 35·2)/20 = 18."]]],
+[T,[["Nhóm chứa trung vị là [10; 20).",1,"n/2 = 10; tần số tích lũy 4, 12 nên chọn [10; 20)."],["Trung vị bằng 17,5.",1,"Me = 10 + (10 − 4)/8·10 = 17,5."],["Nhóm chứa mốt là [10; 20).",1,"Nhóm có tần số lớn nhất (8)."],["Mốt bằng 15.",0,"Mo = 10 + 4/(4 + 2)·10 ≈ 16,67."]]]],
+ s:[[T+" Tính số trung bình.","18","x̄ = 360/20 = 18."],[T+" Tính tứ phân vị thứ nhất Q₁.","11.25","n/4 = 5, nhóm [10; 20): Q₁ = 10 + (5 − 4)/8·10 = 11,25."],["Nhóm đầu của mẫu số liệu là [150; 155), nhóm cuối là [180; 185). Tính khoảng biến thiên.","35","R = 185 − 150 = 35."]]},
+{d:[["Cho hình chóp S.ABCD có đáy ABCD là hình bình hành.",[["AB ∥ CD.",1,"ABCD là hình bình hành."],["AB ∥ (SCD).",1,"AB ∥ CD, CD nằm trong (SCD), AB không nằm trong (SCD)."],["SA và CD là hai đường thẳng chéo nhau.",1,"Không cắt nhau và không song song."],["Giao tuyến của (SAB) và (SCD) đi qua điểm A.",0,"Giao tuyến qua S và song song với AB, không đi qua A."]]],
+["Xét các mệnh đề trong không gian.",[["Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.",1,"Tính chất bắc cầu của song song."],["Hai đường thẳng không có điểm chung thì song song.",0,"Còn trường hợp chéo nhau."],["Nếu a ∥ (P) thì a song song với mọi đường thẳng trong (P).",0,"a có thể chéo với một số đường thẳng trong (P)."],["Qua một điểm nằm ngoài (P) có duy nhất một mặt phẳng song song với (P).",1,"Đây là tính chất của hai mặt phẳng song song."]]]],
+ s:[["Hình chóp S.ABCD, AB = 10 cm; M, N lần lượt là trung điểm của SA, SB. Tính độ dài MN (cm).","5","MN là đường trung bình của tam giác SAB nên MN = AB/2 = 5."],["Hình lăng trụ tam giác có tất cả bao nhiêu cạnh?","9","6 cạnh đáy và 3 cạnh bên."],["Hình hộp có bao nhiêu cặp mặt đối diện song song?","3","Hình hộp có 6 mặt chia thành 3 cặp mặt đối diện song song."]]}
+];
+function quiz(){const c=CH[cur],E=EX[cur];let got=0,done=0;
+ const total=c.q.length+E.d.reduce((a,x)=>a+x[1].length,0)+E.s.length;
+ let h=`<div class="card"><h3>${c.t}: ${c.n}</h3><div class="bar"><i id="pb" style="width:0"></i></div><p style="color:var(--mu);margin:8px 0 0">Câu có dấu * là câu vận dụng cao (tham khảo đề học sinh giỏi).</p><h4>Phần I. Trắc nghiệm nhiều lựa chọn</h4>`;
+ h+=c.q.map((q,i)=>`<div class="q">${L(i+1,q[0])}${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><b>${"ABCD"[j]}.</b> ${o}</button>`).join("")}<div class="ex hide" id="ex${i}"></div></div>`).join("");
+ h+=`<h4>Phần II. Trắc nghiệm đúng – sai</h4><p style="color:var(--mu);margin:0">Chọn Đúng hoặc Sai cho từng ý a), b), c), d).</p>`;
+ h+=E.d.map((q,i)=>`<div class="q">${L(i+1,q[0])}${q[1].map((s,j)=>`<div class="row"><div><b>${"abcd"[j]})</b> ${s[0]}<div class="ex hide" id="dx${i}${j}"></div></div><div class="tf"><button data-d="${i}" data-i="${j}" data-v="1">Đúng</button><button data-d="${i}" data-i="${j}" data-v="0">Sai</button></div></div>`).join("")}</div>`).join("");
+ h+=`<h4>Phần III. Trắc nghiệm trả lời ngắn</h4><p style="color:var(--mu);margin:0">Nhập đáp số (số thập phân dùng dấu phẩy hoặc dấu chấm).</p>`;
+ h+=E.s.map((q,i)=>`<div class="q">${L(i+1,q[0])}<div class="sa"><input id="sa${i}" inputmode="decimal" placeholder="Đáp số"><button class="p" data-s="${i}">Kiểm tra</button></div><div class="ex hide" id="sx${i}"></div></div>`).join("");
+ h+=`<div id="res"></div></div>`;$("view").innerHTML=h;
+ const step=ok=>{done++;if(ok)got++;$("pb").style.width=done/total*100+"%";if(done===total)fin()};
+ const fin=()=>{const sc=Math.round(got/total*100)/10;const o=P["d"+cur]||{best:0,tries:0};o.best=Math.max(o.best,sc);o.tries++;P["d"+cur]=o;save();updChs();
+  $("res").innerHTML=`<h3>Kết quả: ${sc}/10 điểm (${got}/${total} ý đúng)</h3><p>${sc>=9?"Xuất sắc! Em đã nắm vững chương này. 🎉":sc>=8?"Tốt lắm! Xem lại phần chưa đúng để hoàn thiện nhé.":"Em hãy đọc lại phần Kiến thức rồi làm lại nhé. Cố lên! 💪"}</p><button class="p" onclick="quiz()">Làm lại</button> <button onclick="tab=1;render()">Xem kiến thức</button>`;$("res").scrollIntoView({behavior:"smooth"})};
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.o,q=c.q[i];
+  const sib=document.querySelectorAll(`[data-q="${i}"]`);if(sib[0].disabled)return;
+  sib.forEach(x=>{x.disabled=true;const k=+x.dataset.o;if(k===q[2])x.classList.add("ok");else if(k===j)x.classList.add("no")});
+  const e=$("ex"+i);e.classList.remove("hide");e.innerHTML=(j===q[2]?"✅ Chính xác! ":"❌ Chưa đúng. ")+q[3];step(j===q[2])});
+ document.querySelectorAll(".tf button").forEach(b=>b.onclick=()=>{const i=+b.dataset.d,j=+b.dataset.i,v=+b.dataset.v,s=E.d[i][1][j];
+  document.querySelectorAll(`[data-d="${i}"][data-i="${j}"]`).forEach(x=>{x.disabled=true;const k=+x.dataset.v;if(k===s[1])x.classList.add("okb");else if(k===v)x.classList.add("nob")});
+  const e=$(`dx${i}${j}`);e.classList.remove("hide");e.innerHTML=(v===s[1]?"✅ Đúng. ":"❌ Sai. Ý này "+(s[1]?"đúng. ":"sai. "))+s[2];step(v===s[1])});
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const i=+b.dataset.s,q=E.s[i],inp=$("sa"+i);if(inp.disabled)return;
+  const t=inp.value.trim().replace(",",".");if(!t){inp.focus();return}
+  const ok=Math.abs(parseFloat(t)-parseFloat(q[1]))<1e-6;inp.disabled=true;b.disabled=true;inp.classList.add(ok?"okb":"nob");
+  const e=$("sx"+i);e.classList.remove("hide");e.innerHTML=(ok?"✅ Chính xác! ":"❌ Chưa đúng. Đáp án: <b>"+q[1].replace(".",",")+"</b>. ")+q[2];step(ok)});
+}
+const XM1={min:60,
+m:[["Tập xác định của hàm số y = cot x là:",["ℝ \\ {kπ}","ℝ \\ {π/2 + kπ}","ℝ","ℝ \\ {k2π}"],0,"cot x = cos x / sin x xác định khi sin x ≠ 0 ⇔ x ≠ kπ."],
+["Nghiệm của phương trình sin x = −1 là:",["x = π/2 + k2π","x = −π/2 + k2π","x = kπ","x = π + k2π"],1,"sin x = −1 ⇔ x = −π/2 + k2π."],
+["Nghiệm của phương trình cos 2x = cos(π/3) là:",["x = ±π/6 + kπ","x = ±π/3 + k2π","x = ±π/6 + k2π","x = π/6 + kπ"],0,"2x = ±π/3 + k2π ⇒ x = ±π/6 + kπ."],
+["Cấp số cộng (uₙ) có u₂ = 7, u₅ = 16. Số hạng đầu u₁ bằng:",["3","5","10","4"],3,"3d = 16 − 7 = 9 ⇒ d = 3; u₁ = 7 − 3 = 4."],
+["Cấp số nhân (uₙ) có u₂ = 6, u₄ = 54 và công bội q > 0. Công bội q bằng:",["2","9","3","−3"],2,"q² = u₄/u₂ = 9, q > 0 nên q = 3."],
+["Mẫu ghép nhóm: [0;5): 3; [5;10): 7; [10;15): 10. Số trung bình là:",["8,75","9,25","9,5","10"],1,"x̄ = (2,5·3 + 7,5·7 + 12,5·10)/20 = 185/20 = 9,25."],
+["Hình chóp S.ABCD có đáy ABCD là hình bình hành. Giao tuyến của (SAD) và (SBC) song song với đường thẳng:",["AB","CD","SA","AD"],3,"AD ∥ BC nên giao tuyến (qua S) song song với AD và BC."],
+["Cho tứ diện ABCD, M, N lần lượt là trung điểm của AB, AC. Đường thẳng MN song song với mặt phẳng:",["(ACD)","(ABD)","(BCD)","(ABC)"],2,"MN ∥ BC mà BC nằm trong (BCD) và MN không nằm trong (BCD)."]],
+d:[["Cho hàm số y = 2sin x + 1.",[["Tập xác định của hàm số là ℝ.",1,"sin x xác định với mọi x."],["Giá trị lớn nhất của hàm số là 3.",1,"sin x ≤ 1 ⇒ y ≤ 3."],["Giá trị nhỏ nhất của hàm số là 0.",0,"sin x ≥ −1 ⇒ y ≥ −1."],["Phương trình y = 1 có nghiệm x = kπ.",1,"2sin x = 0 ⇔ sin x = 0 ⇔ x = kπ."]]],
+["* Một người tiết kiệm: tháng đầu gửi 2 triệu đồng, mỗi tháng sau gửi nhiều hơn tháng trước 0,5 triệu đồng (không tính lãi).",[["Tháng thứ 5 người đó gửi 4 triệu đồng.",1,"u₅ = 2 + 4·0,5 = 4."],["Sau 12 tháng, tổng số tiền đã gửi là 57 triệu đồng.",1,"u₁₂ = 7,5; S₁₂ = 12(2 + 7,5)/2 = 57."],["Sau 10 tháng, tổng số tiền đã gửi là 40 triệu đồng.",0,"S₁₀ = 10(2 + 6,5)/2 = 42,5."],["Cần ít nhất 10 tháng để tổng số tiền đã gửi vượt 40 triệu đồng.",1,"S₉ = 9(2 + 6)/2 = 36 < 40 < S₁₀ = 42,5."]]]],
+s:[["Số nghiệm của phương trình tan x = 1 trên đoạn [0; 2π] là bao nhiêu?","2","x = π/4 và x = 5π/4."],
+["Cấp số nhân có u₁ = 3, q = 2. Tính tổng 5 số hạng đầu S₅.","93","S₅ = 3(2⁵ − 1)/(2 − 1) = 93."],
+["Mẫu ghép nhóm: [0;10): 4; [10;20): 10; [20;30): 6. Tính mốt của mẫu số liệu.","16","Mo = 10 + (10−4)/[(10−4) + (10−6)]·10 = 16."],
+["Ba mặt phẳng song song (P), (Q), (R). Cát tuyến a cắt chúng tại A, B, C với AB = 3, BC = 6. Cát tuyến b cắt tại A′, B′, C′ với A′B′ = 4. Tính B′C′.","8","Theo Thalès: AB/BC = A′B′/B′C′ ⇒ B′C′ = 4·6/3 = 8."]]};
+const fm=x=>String(x).replace(".",",");
+
+function startExam(k){if(k!==undefined){XK=k;XM=XMS[k]}
+ let h=`<div class="tmr" id="tm"></div><div class="card"><h3>Đề thi thử số ${XK+1} – Học kỳ 1 – Toán 11</h3><h4>Phần I. Trắc nghiệm nhiều lựa chọn</h4>`;
+ h+=XM.m.map((q,i)=>`<div class="q">${L(i+1,q[0])}${q[1].map((o,j)=>`<label class="opt lb"><input type="radio" name="m${i}" value="${j}"> <b>${"ABCD"[j]}.</b> ${o}</label>`).join("")}</div>`).join("");
+ h+=`<h4>Phần II. Trắc nghiệm đúng – sai</h4>`+XM.d.map((q,i)=>`<div class="q">${L(i+1+XM.m.length,q[0])}${q[1].map((s,j)=>`<div class="row"><div><b>${"abcd"[j]})</b> ${s[0]}</div><div class="tf"><label><input type="radio" name="d${i}${j}" value="1"> Đúng</label><label><input type="radio" name="d${i}${j}" value="0"> Sai</label></div></div>`).join("")}</div>`).join("");
+ h+=`<h4>Phần III. Trắc nghiệm trả lời ngắn</h4>`+XM.s.map((q,i)=>`<div class="q">${L(i+1+XM.m.length+XM.d.length,q[0])}<div class="sa"><input id="x${i}" inputmode="decimal" placeholder="Đáp số"></div></div>`).join("");
+ h+=`<button class="p" id="sb">Nộp bài</button></div>`;$("view").innerHTML=h;
+ const end=Date.now()+XM.min*60000;let sent=false;
+ const tick=()=>{const r=Math.max(0,Math.round((end-Date.now())/1000));$("tm").textContent="⏱ Còn lại: "+String(Math.floor(r/60)).padStart(2,"0")+":"+String(r%60).padStart(2,"0");$("tm").classList.toggle("lw",r<300);if(r<=0)sub()};
+ const sub=()=>{if(sent)return;sent=true;clearInterval(window.tm);const w1=XM.w1||.4,w3=XM.w3||.8;
+  const used=Math.min(XM.min*60,Math.round((Date.now()-(end-XM.min*60000))/1000));
+  let p1=0,p2=0,p3=0,rv=`<h4>Phần I</h4>`;
+  XM.m.forEach((q,i)=>{const v=document.querySelector(`input[name=m${i}]:checked`),ok=v&&+v.value===q[2];if(ok)p1+=w1;rv+=`<div class="q"><b>Câu ${i+1}.</b> ${ok?"✅":"❌"} Đáp án: <b>${"ABCD"[q[2]]}</b>. ${q[3]}</div>`});
+  rv+=`<h4>Phần II</h4>`;const tb=[0,.1,.25,.5,1];
+  XM.d.forEach((q,i)=>{let n=0,t="";q[1].forEach((s,j)=>{const v=document.querySelector(`input[name=d${i}${j}]:checked`),ok=v&&+v.value===s[1];if(ok)n++;t+=`<div>${"abcd"[j]}) ${ok?"✅":"❌"} ${s[1]?"Đúng":"Sai"}. ${s[2]}</div>`});p2+=tb[n];rv+=`<div class="q"><b>Câu ${i+1+XM.m.length}.</b> (${n}/4 ý đúng)${t}</div>`});
+  rv+=`<h4>Phần III</h4>`;
+  XM.s.forEach((q,i)=>{const t=$("x"+i).value.trim().replace(",","."),ok=t!==""&&Math.abs(parseFloat(t)-parseFloat(q[1]))<1e-6;if(ok)p3+=w3;rv+=`<div class="q"><b>Câu ${i+1+XM.m.length+XM.d.length}.</b> ${ok?"✅":"❌"} Đáp án: <b>${fm(q[1])}</b>. ${q[2]}</div>`});
+  const tot=Math.round((p1+p2+p3)*100)/100,ek=XK?"exam"+(XK+1):"exam",o=P[ek]||{best:0,tries:0};o.best=Math.max(o.best,tot);o.tries++;P[ek]=o;save();
+  const g=tot>=8?"Giỏi – em đã sẵn sàng cho kỳ thi! 🎉":tot>=6.5?"Khá – ôn thêm các câu sai để đạt điểm cao hơn.":tot>=5?"Đạt – em cần củng cố thêm kiến thức.":"Chưa đạt – hãy xem lại phần Kiến thức và luyện tập theo từng chương.";
+  $("view").innerHTML=`<div class="card"><h3>Kết quả: ${fm(tot)}/10 điểm</h3><p>Phần I: ${fm(Math.round(p1*100)/100)}/${fm(+(XM.m.length*w1).toFixed(2))} · Phần II: ${fm(Math.round(p2*100)/100)}/${XM.d.length} · Phần III: ${fm(Math.round(p3*100)/100)}/${fm(+(XM.s.length*w3).toFixed(2))}<br>Thời gian làm bài: ${Math.floor(used/60)} phút ${used%60} giây</p><p><b>${g}</b></p><button class="p" onclick="exam()">Về trang đề thi</button> <button onclick="startExam(XK)">Làm lại đề</button>${rv}</div>`;window.scrollTo(0,0)};
+ $("sb").onclick=()=>{if(confirm("Em chắc chắn muốn nộp bài?"))sub()};
+ tick();window.tm=setInterval(tick,500);window.scrollTo(0,0)}
+const L=(n,t)=>t[0]=="*"?`<b>Câu ${n}*.</b> ${t.slice(1).trim()}`:`<b>Câu ${n}.</b> ${t}`;
+const T2="Thời gian (phút) đi từ nhà đến trường của 40 học sinh: [0;10): 8; [10;20): 16; [20;30): 12; [30;40): 4.";
+CH[0].q.push(
+["* Tập giá trị của hàm số y = sin x + cos x là:",["[−1; 1]","[−√2; √2]","[−2; 2]","[0; √2]"],1,"y = √2·sin(x + π/4) nên −√2 ≤ y ≤ √2."],
+["* Số nghiệm của phương trình 2cos²x − 3cos x + 1 = 0 trên đoạn [0; 2π] là:",["2","3","4","5"],2,"cos x = 1 ⇒ x = 0, 2π; cos x = 1/2 ⇒ x = π/3, 5π/3. Tổng cộng 4 nghiệm."],
+["Nhiệt độ trung bình (°C) của một thành phố ở tháng t (1 ≤ t ≤ 12) được mô hình hóa bởi T(t) = 25 + 5sin[π(t − 3)/6]. Nhiệt độ cao nhất đạt vào:",["Tháng 3","Tháng 6","Tháng 9","Tháng 12"],1,"sin = 1 ⇔ π(t − 3)/6 = π/2 ⇔ t = 6; khi đó T = 30 °C."]);
+EX[0].d.push(["* Cho phương trình sin 2x = cos x.",[["x = π/2 là một nghiệm.",1,"sin π = 0 = cos(π/2)."],["x = π/6 là một nghiệm.",1,"sin(π/3) = √3/2 = cos(π/6)."],["Trên đoạn [0; 2π], phương trình có đúng 3 nghiệm.",0,"Phương trình ⇔ cos x(2sin x − 1) = 0 có 4 nghiệm: π/6, π/2, 5π/6, 3π/2."],["Tổng các nghiệm của phương trình trên đoạn [0; 2π] bằng 3π.",1,"π/6 + π/2 + 5π/6 + 3π/2 = 3π."]]]);
+EX[0].s.push(["* Số nghiệm của phương trình sin x + cos x = 1 trên đoạn [0; 2π] là bao nhiêu?","3","√2·sin(x + π/4) = 1 ⇒ x = 0, π/2, 2π."],
+["Độ cao (m) của cabin đu quay so với mặt đất sau t phút là h(t) = 20 + 15sin(πt/5). Độ cao nhỏ nhất của cabin là bao nhiêu mét?","5","sin ≥ −1 nên h ≥ 20 − 15 = 5."]);
+CH[1].q.push(
+["* Dãy số (uₙ) xác định bởi u₁ = 1, uₙ₊₁ = 2uₙ + 1. Số hạng u₅ bằng:",["15","31","63","32"],1,"u₂ = 3, u₃ = 7, u₄ = 15, u₅ = 31 (uₙ = 2ⁿ − 1)."],
+["* Ba số a, b, c theo thứ tự lập thành cấp số cộng, có tổng bằng 15 và tích bằng 105, biết a < c. Số lớn nhất trong ba số là:",["6","7","8","9"],1,"b = 5, a·c = 21, a + c = 10 ⇒ (a, c) = (3, 7)."],
+["Một người gửi 100 triệu đồng vào ngân hàng với lãi suất kép 6%/năm. Sau 3 năm, số tiền cả gốc lẫn lãi (làm tròn đến hàng nghìn đồng) là:",["118,000 triệu","119,102 triệu","119,000 triệu","118,600 triệu"],1,"Cấp số nhân: 100·(1,06)³ ≈ 119,102 triệu đồng."]);
+EX[1].d.push(["* Cho dãy số (uₙ) có u₁ = 2, uₙ₊₁ = uₙ + 2n với n ≥ 1.",[["u₂ = 4.",1,"u₂ = 2 + 2·1 = 4."],["u₄ = 14.",1,"u₃ = 4 + 4 = 8; u₄ = 8 + 6 = 14."],["uₙ = n² − n + 2 với mọi n ≥ 1.",1,"uₙ = 2 + 2(1 + 2 + … + (n − 1)) = 2 + n(n − 1)."],["u₁₀ = 100.",0,"u₁₀ = 10² − 10 + 2 = 92."]]]);
+EX[1].s.push(["Một hồ nước bị lục bình phủ: ngày đầu phủ 2 m², mỗi ngày sau diện tích phủ gấp đôi ngày liền trước. Ngày thứ mấy thì diện tích phủ trong ngày đó lần đầu tiên không nhỏ hơn 1000 m²?","10","uₙ = 2ⁿ ≥ 1000 ⇒ n ≥ 10 (2⁹ = 512, 2¹⁰ = 1024)."],
+["* Cấp số cộng (uₙ) tăng, có u₁ + u₅ = 14 và u₂·u₄ = 45. Tính S₁₀.","120","u₃ = 7, 49 − d² = 45 ⇒ d = 2, u₁ = 3; S₁₀ = 10(2·3 + 9·2)/2 = 120."]);
+CH[2].q.push(
+[T2+" Thời gian đi học trung bình là:",["16 phút","17 phút","18 phút","20 phút"],2,"x̄ = (5·8 + 15·16 + 25·12 + 35·4)/40 = 720/40 = 18."],
+["* "+T+" Tứ phân vị thứ ba Q₃ bằng:",["24","25","26","27,5"],1,"3n/4 = 15; tần số tích lũy 4, 12, 18 nên nhóm [20; 30): Q₃ = 20 + (15 − 12)/6·10 = 25."],
+["* Mẫu số liệu ghép nhóm có n = 50, các nhóm cùng độ dài 10. Nhóm chứa trung vị là [20; 30) có tần số 20, tổng tần số các nhóm đứng trước là 15. Trung vị bằng:",["24","25","26","27"],1,"Me = 20 + (25 − 15)/20·10 = 25."]);
+EX[2].d.push(["* Tiền lương (triệu đồng) của 50 công nhân: [6;8): 8; [8;10): 14; [10;12): 18; [12;14): 10.",[["Số trung bình của mẫu là 10,2.",1,"x̄ = (7·8 + 9·14 + 11·18 + 13·10)/50 = 510/50 = 10,2."],["Nhóm chứa trung vị là [10; 12).",1,"n/2 = 25; tần số tích lũy 8, 22, 40."],["Trung vị bằng 10,5.",0,"Me = 10 + (25 − 22)/18·2 ≈ 10,33."],["Mốt của mẫu số liệu xấp xỉ 10,67.",1,"Mo = 10 + (18 − 14)/[(18 − 14) + (18 − 10)]·2 ≈ 10,67."]]]);
+EX[2].s.push([T2+" Tính trung vị của mẫu số liệu.","17.5","n/2 = 20; nhóm [10; 20): Me = 10 + (20 − 8)/16·10 = 17,5."],
+["* Nhóm [20; 30) có tần số 10 là nhóm có tần số lớn nhất; nhóm đứng trước có tần số 4, nhóm đứng sau có tần số x. Biết mốt của mẫu bằng 25. Tìm x.","4","25 = 20 + 6/(6 + 10 − x)·10 ⇒ 16 − x = 12 ⇒ x = 4."]);
+CH[3].q.push(
+["Cho hình hộp ABCD.A′B′C′D′. Mặt phẳng (A′BD) song song với mặt phẳng:",["(B′D′C)","(ACD′)","(ABB′)","(A′C′C)"],0,"A′B ∥ D′C và BD ∥ B′D′ nên (A′BD) ∥ (B′D′C)."],
+["* Hình chóp S.ABCD có đáy là hình bình hành tâm O; M là trung điểm của SC. Đường thẳng SA song song với mặt phẳng:",["(MBD)","(SBC)","(SCD)","(ABCD)"],0,"OM là đường trung bình của tam giác SAC nên OM ∥ SA, OM nằm trong (MBD)."],
+["Ba tầng sàn song song với nhau; hai sợi dây thẳng a và b cùng cắt ba tầng. Trên dây a, đoạn từ tầng trên xuống tầng giữa dài 2 m, từ tầng giữa xuống tầng dưới dài 3 m. Trên dây b, đoạn từ tầng trên xuống tầng giữa dài 4 m. Đoạn từ tầng giữa xuống tầng dưới trên dây b dài:",["5 m","6 m","7 m","8 m"],1,"Định lí Thalès: 2/3 = 4/x ⇒ x = 6."]);
+EX[3].d.push(["* Cho hình chóp S.ABCD, đáy là hình thang ABCD với AB ∥ CD và AB = 2CD. Gọi M, N lần lượt là trung điểm của SA, SB.",[["MN ∥ CD.",1,"MN ∥ AB (đường trung bình) và AB ∥ CD."],["MN ∥ (SCD).",1,"MN ∥ CD, CD nằm trong (SCD), MN không nằm trong (SCD)."],["Giao tuyến của (SAD) và (SBC) song song với AB.",0,"AD và BC cắt nhau tại I; giao tuyến là SI, không song song với AB."],["Tứ giác MNCD là hình bình hành.",1,"MN ∥ CD và MN = AB/2 = CD."]]]);
+EX[3].s.push(["Cột cao 3 m có bóng dài 2 m trên mặt đất. Cùng lúc đó, một cái cây có bóng dài 10 m. Chiều cao cái cây là bao nhiêu mét? (Coi các tia nắng song song)","15","Phép chiếu song song bảo toàn tỉ số: h/10 = 3/2 ⇒ h = 15."],
+["* Cho tứ diện ABCD có CD = 12. Gọi G, H lần lượt là trọng tâm các tam giác ABC, ABD. Tính độ dài GH.","4","M, N là trung điểm BC, BD: AG/AM = AH/AN = 2/3 nên GH ∥ MN, GH = 2/3·MN = 2/3·(CD/2) = 4."]);
+XM1.m.push(["Mực nước (m) tại một cảng biển theo thời gian t (giờ) được mô hình hóa bởi h(t) = 5 + 2cos(πt/6). Chu kì của hàm số h(t) (giờ) là:",["6","12","24","2π"],1,"T = 2π/(π/6) = 12."],
+["Một rạp chiếu phim có 20 hàng ghế: hàng đầu có 15 ghế, mỗi hàng sau nhiều hơn hàng liền trước 2 ghế. Tổng số ghế của rạp là:",["640","680","700","720"],1,"S₂₀ = 20·(2·15 + 19·2)/2 = 680."]);
+XM1.s.push(["* Một quả bóng rơi từ độ cao 10 m xuống đất. Mỗi lần chạm đất, bóng nảy lên độ cao bằng một nửa độ cao lần rơi trước đó. Tính tổng quãng đường (m) bóng đã đi được tính đến lúc bóng chạm đất lần thứ 4.","27.5","Rơi: 10 + 5 + 2,5 + 1,25 = 18,75; nảy lên: 5 + 2,5 + 1,25 = 8,75. Tổng 27,5 m."]);
+const fixName=s=>s.normalize("NFC").trim().replace(/\s+/g," ").split(" ").map(w=>w.charAt(0).toLocaleUpperCase("vi")+w.slice(1).toLocaleLowerCase("vi")).join(" ");
+let XM=XM1,XK=0;
+const XM2={min:60,
+m:[["Hàm số nào sau đây là hàm số chẵn?",["y = sin x","y = cos x","y = tan x","y = cot x"],1,"cos(−x) = cos x; các hàm còn lại là hàm số lẻ."],
+["Tập xác định của hàm số y = 1/(sin x − cos x) là:",["ℝ \\ {π/4 + kπ}","ℝ \\ {π/4 + k2π}","ℝ \\ {kπ}","ℝ \\ {π/2 + kπ}"],0,"sin x = cos x ⇔ tan x = 1 ⇔ x = π/4 + kπ."],
+["Nghiệm của phương trình tan x = −√3 là:",["x = π/3 + kπ","x = −π/3 + kπ","x = 2π/3 + k2π","x = −π/6 + kπ"],1,"tan(−π/3) = −√3 nên x = −π/3 + kπ."],
+["Nghiệm của phương trình cos x = −1/2 là:",["x = ±π/3 + k2π","x = ±2π/3 + k2π","x = ±2π/3 + kπ","x = 2π/3 + k2π"],1,"cos(2π/3) = −1/2 nên x = ±2π/3 + k2π."],
+["Cấp số cộng (uₙ) có u₃ = 5, u₇ = 17. Số hạng u₁₀ bằng:",["24","26","29","32"],1,"4d = 12 ⇒ d = 3; u₁₀ = u₇ + 3d = 26."],
+["Cấp số nhân (uₙ) có u₁ = 4, q = −1/2. Tổng ba số hạng đầu S₃ bằng:",["3","2","6","7/2"],0,"4 − 2 + 1 = 3."],
+["Điểm kiểm tra của 30 học sinh: [5;6): 5; [6;7): 10; [7;8): 10; [8;9): 5. Điểm trung bình là:",["6","7","7,5","6,8"],1,"x̄ = (5,5·5 + 6,5·10 + 7,5·10 + 8,5·5)/30 = 210/30 = 7."],
+["Hình chóp S.ABCD có đáy là hình bình hành. M, N lần lượt là trung điểm của SA, SD. Đường thẳng MN song song với mặt phẳng:",["(SAB)","(SCD)","(SBC)","(SAD)"],2,"MN ∥ AD ∥ BC, BC nằm trong (SBC), MN không nằm trong (SBC)."],
+["Một vận động viên ngày đầu chạy 2 km, mỗi ngày sau chạy thêm 0,5 km so với ngày trước. Tổng quãng đường chạy được sau 10 ngày là:",["40 km","42,5 km","45 km","47,5 km"],1,"u₁₀ = 6,5; S₁₀ = 10(2 + 6,5)/2 = 42,5."],
+["* Dân số một thành phố hiện nay là 1 triệu người và tăng 2% mỗi năm. Sau 5 năm, dân số khoảng:",["1,100 triệu","1,104 triệu","1,110 triệu","1,102 triệu"],1,"Cấp số nhân: 1·(1,02)⁵ ≈ 1,104 triệu người."]],
+d:[["Cho hàm số y = cos 2x.",[["Tập xác định của hàm số là ℝ.",1,"cos 2x xác định với mọi x."],["Hàm số tuần hoàn với chu kì π.",1,"Chu kì của cos(ax) là 2π/|a| = π."],["Giá trị nhỏ nhất của hàm số là −2.",0,"−1 ≤ cos 2x ≤ 1 nên giá trị nhỏ nhất là −1."],["Phương trình y = 0 có nghiệm x = π/4 + kπ/2.",1,"2x = π/2 + kπ ⇒ x = π/4 + kπ/2."]]],
+["* Tiền điện (nghìn đồng) của 40 hộ gia đình: [200;300): 6; [300;400): 14; [400;500): 12; [500;600): 8.",[["Số tiền điện trung bình là 405 nghìn đồng.",1,"x̄ = (250·6 + 350·14 + 450·12 + 550·8)/40 = 16200/40 = 405."],["Nhóm chứa trung vị là [300; 400).",1,"n/2 = 20; tần số tích lũy 6, 20, 32, 40 nên chọn [300; 400)."],["Trung vị bằng 390 nghìn đồng.",0,"Me = 300 + (20 − 6)/14·100 = 400."],["Mốt của mẫu số liệu bằng 380 nghìn đồng.",1,"Mo = 300 + (14 − 6)/[(14 − 6) + (14 − 12)]·100 = 380."]]]],
+s:[["Số nghiệm của phương trình sin 2x = 1 trên đoạn [0; 2π] là bao nhiêu?","2","2x = π/2 + k2π ⇒ x = π/4 + kπ, nên x = π/4 và x = 5π/4."],
+["Cấp số nhân có các số hạng dương, u₂ = 6, u₅ = 162. Tính u₁.","2","q³ = 162/6 = 27 ⇒ q = 3; u₁ = 6/3 = 2."],
+["Tìm số nguyên dương n sao cho 1 + 4 + 7 + … + (3n − 2) = 145.","10","Sₙ = n(3n − 1)/2 = 145 ⇒ 3n² − n − 290 = 0 ⇒ n = 10."],
+["Điểm kiểm tra của 30 học sinh: [5;6): 5; [6;7): 10; [7;8): 10; [8;9): 5. Tính tứ phân vị thứ nhất Q₁.","6.25","n/4 = 7,5; nhóm [6; 7): Q₁ = 6 + (7,5 − 5)/10·1 = 6,25."],
+["* Cho tứ diện ABCD. Mặt phẳng (α) song song với AB và CD, cắt AC, BC, BD, AD lần lượt tại M, N, P, Q. Biết AB = 6, CD = 9, AM/AC = 1/3. Tính chu vi hình bình hành MNPQ.","14","MN ∥ AB, MN = (2/3)·6 = 4; MQ ∥ CD, MQ = (1/3)·9 = 3. Chu vi = 2(4 + 3) = 14."]]};
+const XMS=[XM1,XM2];
+function exam(){const card=(k,x)=>{const b=P[k?"exam"+(k+1):"exam"];return `<div class="card"><h3>📝 Đề thi thử số ${k+1}</h3><p style="margin:0 0 6px">${x.min} phút · ${x.m.length+x.d.length+x.s.length} câu · thang điểm 10<br><small style="color:var(--mu)">Phần I: ${x.m.length} câu · Phần II: ${x.d.length} câu · Phần III: ${x.s.length} câu</small></p>${b?`<p style="margin:0 0 8px">Điểm cao nhất: <b>${fm(b.best)}/10</b> (đã làm ${b.tries} lần)</p>`:""}<button class="p" onclick="startExam(${k})">▶ Bắt đầu làm bài</button></div>`};
+ $("view").innerHTML=`<div class="card"><h3>Đề thi thử Học kỳ 1 – Toán 11</h3><ul class="th"><li>Mỗi đề gồm trắc nghiệm nhiều lựa chọn, đúng – sai (điểm theo số ý đúng) và trả lời ngắn; thang điểm 10. Thời gian ghi trên từng đề.</li><li>Nội dung gồm cả 4 chương học kỳ 1. Cả ba đề đều mô phỏng cấu trúc đề của Bộ: <b>22 câu</b> (12 trắc nghiệm + 4 đúng – sai + 6 trả lời ngắn), <b>90 phút</b>, điểm 3 – 4 – 3.</li><li>Có câu toán thực tế và câu vận dụng cao đánh dấu *. Đồng hồ đếm ngược, hết giờ bài tự động nộp. Đáp án chỉ hiện sau khi nộp bài.</li></ul></div>`+XMS.map((x,k)=>card(k,x)).join("")}
+const XM3={min:90,w1:.25,w3:.5,
+m:[["Hàm số y = sin x đồng biến trên khoảng nào sau đây?",["(0; π/2)","(π/2; π)","(π; 3π/2)","(π/2; 3π/2)"],0,"Trên (0; π/2) sin x tăng từ 0 đến 1; các khoảng còn lại sin x giảm."],
+["Nghiệm của phương trình sin x = sin(π/5) là:",["x = π/5 + k2π hoặc x = 4π/5 + k2π","x = π/5 + k2π hoặc x = −π/5 + k2π","x = π/5 + kπ","x = π/5 + k2π hoặc x = 6π/5 + k2π"],0,"sin x = sin α ⇔ x = α + k2π hoặc x = π − α + k2π."],
+["Nghiệm của phương trình √3·tan x − 3 = 0 là:",["x = π/3 + kπ","x = π/6 + kπ","x = π/3 + k2π","x = −π/3 + kπ"],0,"tan x = √3 = tan(π/3) ⇔ x = π/3 + kπ."],
+["Số nghiệm của phương trình cos 2x = 1/2 trên khoảng (0; π) là:",["1","2","3","4"],1,"2x = ±π/3 + k2π ⇒ x = ±π/6 + kπ; trong (0; π) có x = π/6 và x = 5π/6."],
+["Cấp số cộng (uₙ) có u₁ = −3, công sai d = 4. Số hạng thứ 8 bằng:",["25","29","32","21"],0,"u₈ = −3 + 7·4 = 25."],
+["Cấp số nhân (uₙ) có u₁ = 3, u₂ = −6. Công bội q bằng:",["2","−2","−3","3"],1,"q = u₂/u₁ = −2."],
+["Dãy số nào sau đây là dãy số bị chặn?",["uₙ = n² + 1","uₙ = 2n","uₙ = n/(n + 1)","uₙ = 3ⁿ"],2,"0 < n/(n+1) < 1 với mọi n ≥ 1; các dãy còn lại không bị chặn trên."],
+["Một người trồng cây thành hàng: hàng thứ nhất 1 cây, hàng thứ hai 2 cây, …, hàng thứ 15 có 15 cây. Tổng số cây đã trồng là:",["105","120","135","150"],1,"S₁₅ = 15(1 + 15)/2 = 120."],
+["Thời gian sử dụng điện thoại (giờ/ngày) của 50 học sinh: [0;2): 5; [2;4): 20; [4;6): 15; [6;8): 10. Nhóm chứa trung vị là:",["[0; 2)","[2; 4)","[4; 6)","[6; 8)"],1,"n/2 = 25; tần số tích lũy 5, 25, 40, 50 nên chọn [2; 4)."],
+["Với mẫu số liệu ở câu trước, thời gian sử dụng điện thoại trung bình là:",["3,8 giờ","4,2 giờ","4,5 giờ","4 giờ"],1,"x̄ = (1·5 + 3·20 + 5·15 + 7·10)/50 = 210/50 = 4,2."],
+["Hình chóp S.ABCD có đáy là hình bình hành. Giao tuyến của hai mặt phẳng (SAB) và (SCD) là đường thẳng đi qua S và song song với:",["AB","AD","SA","SC"],0,"AB ∥ CD, AB nằm trong (SAB), CD nằm trong (SCD)."],
+["Cùng một thời điểm, người cao 1,6 m có bóng dài 2 m, cột đèn có bóng dài 7,5 m (tia nắng song song). Chiều cao cột đèn là:",["5 m","6 m","7 m","8 m"],1,"h/7,5 = 1,6/2 ⇒ h = 6."]],
+d:[["* Cho phương trình cos 2x + 3sin x − 2 = 0.",[["Phương trình tương đương với 2sin²x − 3sin x + 1 = 0.",1,"cos 2x = 1 − 2sin²x."],["sin x = 1/2 thỏa mãn phương trình.",1,"2·(1/4) − 3/2 + 1 = 0."],["x = π/2 + k2π là nghiệm của phương trình.",1,"sin x = 1 là nghiệm của 2t² − 3t + 1 = 0."],["Trên đoạn [0; 2π], phương trình có đúng 4 nghiệm.",0,"Các nghiệm: π/6, π/2, 5π/6 (3 nghiệm)."]]],
+["Một loại vi khuẩn lúc đầu có 500 con, cứ mỗi giờ số lượng tăng gấp đôi.",[["Sau 1 giờ có 1000 con.",1,"500·2 = 1000."],["Sau n giờ có 500·2ⁿ con.",1,"Cấp số nhân với công bội 2."],["Sau 3 giờ có 3000 con.",0,"500·2³ = 4000."],["Cần ít nhất 6 giờ để số lượng vượt 30 000 con.",1,"500·2⁵ = 16 000 < 30 000 < 500·2⁶ = 32 000."]]],
+["Tuổi của 40 nhân viên: [20;30): 5; [30;40): 15; [40;50): 12; [50;60): 8.",[["Tuổi trung bình là 40,75.",1,"x̄ = (25·5 + 35·15 + 45·12 + 55·8)/40 = 1630/40 = 40,75."],["Nhóm chứa trung vị là [30; 40).",1,"n/2 = 20; tần số tích lũy 5, 20, 32, 40."],["Trung vị bằng 42.",0,"Me = 30 + (20 − 5)/15·10 = 40."],["Mốt của mẫu số liệu thuộc nhóm [30; 40).",1,"Nhóm có tần số lớn nhất (15) là [30; 40)."]]],
+["* Cho hình chóp S.ABCD có đáy là hình bình hành tâm O. Gọi M là trung điểm của SC.",[["OM ∥ SA.",1,"OM là đường trung bình của tam giác SAC."],["SA ∥ (MBD).",1,"SA ∥ OM, OM nằm trong (MBD), SA không nằm trong (MBD)."],["Giao tuyến của (MBD) và (SAC) là đường thẳng OM.",1,"O và M là hai điểm chung của hai mặt phẳng."],["Đường thẳng BD song song với mặt phẳng (SAC).",0,"BD cắt AC tại O nằm trong (SAC) nên BD cắt (SAC)."]]]],
+s:[["Mực nước (m) tại một bến cảng được mô hình hóa bởi h(t) = 7 + 3sin(πt/12), t là số giờ (0 ≤ t ≤ 24). Mực nước thấp nhất là bao nhiêu mét?","4","sin ≥ −1 nên h ≥ 7 − 3 = 4."],
+["* Giá trị nhỏ nhất của hàm số y = sin²x + 2cos x + 1 bằng bao nhiêu?","-1","Đặt t = cos x ∈ [−1; 1]: y = −t² + 2t + 2, nhỏ nhất tại t = −1: y = −1."],
+["Một người đi làm: năm đầu lương 120 triệu đồng, mỗi năm sau tăng thêm 10 triệu đồng. Tổng thu nhập sau 8 năm là bao nhiêu triệu đồng?","1240","u₈ = 190; S₈ = 8(120 + 190)/2 = 1240."],
+["* Cấp số nhân (uₙ) có u₁ = 1, tổng ba số hạng đầu bằng 7 và công bội q > 0. Tính u₅.","16","1 + q + q² = 7 ⇒ q = 2; u₅ = 2⁴ = 16."],
+["Chiều cao (cm) của học sinh: [150;155): 4; [155;160): 12; [160;165): 16; [165;170): 4. Tính mốt của mẫu số liệu.","161.25","Mo = 160 + (16 − 12)/[(16 − 12) + (16 − 4)]·5 = 161,25."],
+["* Hình chóp S.ABCD có đáy là hình bình hành với diện tích 40. Mặt phẳng (α) đi qua trung điểm M của SA và song song với (ABCD), cắt SB, SC, SD lần lượt tại N, P, Q. Tính diện tích tứ giác MNPQ.","10","Tỉ số đồng dạng 1/2 nên diện tích bằng 1/4 diện tích đáy: 40/4 = 10."]]};
+XMS.push(XM3);
+Object.assign(XM1,{min:90,w1:.25,w3:.5});Object.assign(XM2,{min:90,w1:.25,w3:.5});
+XM1.m.push(["Thời gian chạy 100 m (giây) của 25 học sinh: [12;13): 3; [13;14): 8; [14;15): 9; [15;16): 5. Nhóm chứa trung vị là:",["[12; 13)","[13; 14)","[14; 15)","[15; 16)"],2,"n/2 = 12,5; tần số tích lũy 3, 11, 20, 25 nên chọn [14; 15)."],
+["* Cabin đu quay có độ cao so với mặt đất sau t phút là h(t) = 22 + 20sin(πt/15) (mét). Cabin đạt độ cao lớn nhất lần đầu tiên sau:",["7,5 phút","15 phút","30 phút","3,75 phút"],0,"sin(πt/15) = 1 ⇔ πt/15 = π/2 ⇔ t = 7,5; khi đó h = 42 m."]);
+XM1.d.push(["Cân nặng (kg) của 30 học sinh: [40;45): 4; [45;50): 10; [50;55): 12; [55;60): 4.",[["Cân nặng trung bình xấp xỉ 50,17 kg.",1,"x̄ = (42,5·4 + 47,5·10 + 52,5·12 + 57,5·4)/30 = 1505/30 ≈ 50,17."],["Nhóm chứa trung vị là [50; 55).",1,"n/2 = 15; tần số tích lũy 4, 14, 26, 30."],["Trung vị bằng 51.",0,"Me = 50 + (15 − 14)/12·5 ≈ 50,42."],["Mốt của mẫu số liệu bằng 51.",1,"Mo = 50 + (12 − 10)/[(12 − 10) + (12 − 4)]·5 = 51."]]],
+["* Cho hình hộp ABCD.A′B′C′D′.",[["(ABB′A′) ∥ (CDD′C′).",1,"Hai mặt đối diện của hình hộp song song."],["AC ∥ A′C′.",1,"ACC′A′ là hình bình hành."],["(A′BD) ∥ (CB′D′).",1,"A′B ∥ D′C và BD ∥ B′D′."],["Hai đường thẳng A′C và BD′ song song với nhau.",0,"Hai đường chéo của hình hộp cắt nhau tại tâm hình hộp."]]]);
+XM1.s.push(["* Giá trị lớn nhất của hàm số y = 3sin x + 4cos x bằng bao nhiêu?","5","y = 5·sin(x + φ) với 3² + 4² = 25 nên y ≤ 5."]);
+XM2.m.push(["Cho tứ diện ABCD. Gọi G₁, G₂ lần lượt là trọng tâm các tam giác ABC, ABD. Đường thẳng G₁G₂ song song với đường thẳng:",["CD","AB","BC","AD"],0,"Với M, N là trung điểm BC, BD: AG₁/AM = AG₂/AN = 2/3 nên G₁G₂ ∥ MN ∥ CD."],
+["Một tờ giấy dày 0,1 mm được gấp đôi liên tiếp. Sau 10 lần gấp, độ dày của xấp giấy là:",["20 mm","102,4 mm","204,8 mm","1024 mm"],1,"Cấp số nhân: 0,1·2¹⁰ = 102,4 mm."]);
+XM2.d.push(["Một nông dân thu hoạch cam: năm đầu 2 tấn, mỗi năm sau sản lượng tăng 10% so với năm trước.",[["Năm thứ hai thu 2,2 tấn.",1,"2·1,1 = 2,2."],["Năm thứ ba thu 2,42 tấn.",1,"2·1,1² = 2,42."],["Dãy sản lượng các năm lập thành một cấp số cộng.",0,"Tỉ số hai năm liên tiếp bằng 1,1 nên là cấp số nhân."],["Năm thứ tư thu khoảng 2,66 tấn.",1,"2·1,1³ = 2,662."]]],
+["* Cho phương trình sin x + √3·cos x = 1.",[["Phương trình tương đương với sin(x + π/3) = 1/2.",1,"sin x + √3cos x = 2sin(x + π/3)."],["x = π/2 là một nghiệm.",1,"sin(π/2) + √3cos(π/2) = 1."],["x = −π/6 là một nghiệm.",1,"−1/2 + √3·(√3/2) = 1."],["Trên đoạn [0; 2π], phương trình có đúng 3 nghiệm.",0,"Chỉ có x = π/2 và x = 11π/6."]]]);
+XM2.s.push(["Thời gian chờ xe buýt (phút) của 20 hành khách: [0;4): 4; [4;8): 10; [8;12): 6. Tính thời gian chờ trung bình (phút).","6.4","x̄ = (2·4 + 6·10 + 10·6)/20 = 128/20 = 6,4."]);
+CH[0].q.push(["* Tổng các nghiệm của phương trình tan(2x + 30°) = √3 trên khoảng (−90°; 90°) bằng:",["−60°","15°","−30°","30°"],0,"2x + 30° = 60° + k180° ⇒ x = 15° + k90°; trong (−90°; 90°) có x = 15° và x = −75°, tổng −60°."]);
+EX[0].s.push(["* Biến đổi M = sin(7π/12) + sin(π/12) thành tích ta được M = 2sin(aπ)cos(bπ) với a ∈ (−1/2; 1/2) và b ∈ (0; 1). Tính 3a + 4b.","2","Công thức tổng thành tích: (A + B)/2 = π/3, (A − B)/2 = π/4 ⇒ a = 1/3, b = 1/4; 3a + 4b = 2."]);
+CH[1].q.push(["* Người ta trồng 1830 cây theo hình tam giác: hàng thứ nhất 1 cây, mỗi hàng sau nhiều hơn hàng liền trước 1 cây. Số hàng cây là:",["58","59","60","61"],2,"n(n + 1)/2 = 1830 ⇒ n² + n − 3660 = 0 ⇒ n = 60."],
+["* Dãy số (uₙ): u₁ = 2, u₂ = 1, uₙ₊₁ = uₙ + 2uₙ₋₁ (n ≥ 2). Số hạng u₅ bằng:",["13","15","17","19"],2,"u₃ = 1 + 4 = 5; u₄ = 5 + 2 = 7; u₅ = 7 + 10 = 17."]);
+EX[1].d.push(["* Một người nhận lương: tháng đầu 10 triệu đồng; cứ sau mỗi quý (3 tháng) lương mỗi tháng tăng thêm 1 triệu đồng so với quý trước. Gọi uₖ là lương mỗi tháng ở quý thứ k.",[["(uₖ) là cấp số cộng có u₁ = 10, công sai d = 1.",1,"Mỗi quý tăng thêm 1 triệu."],["Ở tháng thứ 10, lương là 13 triệu đồng.",1,"Tháng 10 thuộc quý 4: u₄ = 13."],["Tổng lương trong năm đầu tiên là 138 triệu đồng.",1,"3(10 + 11 + 12 + 13) = 138."],["Tổng lương sau 3 năm đầu là 540 triệu đồng.",0,"u₁₂ = 21; S₁₂ = 12(10 + 21)/2 = 186; tổng = 3·186 = 558."]]]);
+EX[1].s.push(["* Cấp số nhân (uₙ) có u₁ + u₂ + u₃ = 21, u₁² + u₂² + u₃² = 273 và công bội q > 1. Tính u₄.","64","Giải hệ được u₁ = 1, q = 4 (1 + 4 + 16 = 21; 1 + 16 + 256 = 273); u₄ = 64."],
+["* Bốn góc của một tứ giác lập thành cấp số nhân và góc lớn nhất gấp 8 lần góc nhỏ nhất. Tính tổng số đo (độ) của góc lớn nhất và góc nhỏ nhất.","216","u₄ = 8u₁ ⇒ q = 2; u₁(1 + 2 + 4 + 8) = 360 ⇒ u₁ = 24, u₄ = 192; tổng 216."],
+["* Vận động viên tập 30 ngày: ngày đầu chạy 3 km, mỗi ngày sau chạy thêm d km so với ngày trước; 10 ngày đầu chạy tổng cộng 75 km. Tính tổng quãng đường (km) trong 10 ngày cuối (ngày 21 đến ngày 30).","275","S₁₀ = 10(6 + 9d)/2 = 75 ⇒ d = 1; u₂₁ = 23, u₃₀ = 32; tổng = 10(23 + 32)/2 = 275."]);
+EX[2].d.push(["* Năng suất (tạ/ha) của hai giống lúa A, C trên 40 thửa ruộng mỗi giống: [50;55): A 4, C 3; [55;60): A 8, C 9; [60;65): A 15, C 18; [65;70): A 9, C 7; [70;75): A 4, C 3.",[["Mỗi giống đều có 40 thửa ruộng.",1,"A: 4 + 8 + 15 + 9 + 4 = 40; C: 3 + 9 + 18 + 7 + 3 = 40."],["Năng suất trung bình của giống A là 62,625 tạ/ha.",1,"x̄ = 2505/40 = 62,625."],["Năng suất trung bình của giống C là 62,25 tạ/ha.",1,"x̄ = 2490/40 = 62,25."],["Nếu chọn giống có năng suất trung bình cao hơn thì nên chọn giống C.",0,"62,625 > 62,25 nên chọn giống A."]]]);
+EX[2].s.push(["Điểm của 40 học sinh: [5;6): 3; [6;7): 9; [7;8): 14; [8;9): 10; [9;10): 4. Nhà trường khen thưởng 25% học sinh có điểm cao nhất. Tìm mức điểm tối thiểu (tứ phân vị Q₃).","8.4","3n/4 = 30; tần số tích lũy 3, 12, 26, 36 nên nhóm [8; 9): Q₃ = 8 + (30 − 26)/10 = 8,4."],
+["* Lương (triệu đồng) của 28 nhân viên: [6;8): 4; [8;10): 6; [10;12): 10; [12;14): 8. Tính tứ phân vị thứ ba Q₃.","12.25","3n/4 = 21; tần số tích lũy 4, 10, 20, 28 nên nhóm [12; 14): Q₃ = 12 + (21 − 20)/8·2 = 12,25."]);
+CH[3].q.push(["Một hình chóp có đáy là lục giác thì có số mặt và số cạnh lần lượt là:",["6 mặt, 12 cạnh","7 mặt, 12 cạnh","7 mặt, 7 cạnh","6 mặt, 6 cạnh"],1,"6 mặt bên + 1 đáy = 7 mặt; 6 cạnh đáy + 6 cạnh bên = 12 cạnh."],
+["Mệnh đề nào sau đây sai về hình biểu diễn của một hình trong phép chiếu song song?",["Hình biểu diễn của tam giác là tam giác","Hình biểu diễn của hình bình hành là hình bình hành","Hình biểu diễn của hình tròn luôn là hình tròn","Hình biểu diễn của hai đường thẳng song song là hai đường thẳng song song"],2,"Hình tròn thường được biểu diễn bằng hình elip."]);
+EX[3].d.push(["* Cho hình chóp S.ABCD đáy là hình bình hành. Gọi I, J lần lượt là trọng tâm các tam giác SAB và SCD; E, F lần lượt là trung điểm của AB và CD.",[["SI/SE = 2/3.",1,"I là trọng tâm tam giác SAB, SE là trung tuyến."],["IJ ∥ (ABCD).",1,"SI/SE = SJ/SF = 2/3 nên IJ ∥ EF nằm trong (ABCD)."],["IJ = (2/3)AD.",1,"IJ = (2/3)EF và EF = AD."],["IJ ∥ SA.",0,"IJ ∥ (ABCD) còn SA cắt (ABCD) tại A nên không song song."]]]);
+EX[3].s.push(["* Lồng đèn kéo quân hình lăng trụ lục giác đều ABCDEF.A′B′C′D′E′F′ có AA′ = 80 cm. Hai thanh tre A₁D₁ và F₁C₁ song song với mặt đáy, cắt nhau tại O₁ (A₁ thuộc AA′, D₁ thuộc DD′), với A′A₁ = 4AA₁. Gọi H là giao điểm của (AF₁C₁) và DD′. Tính độ dài D′H (cm).","48","AA₁ = 16 cm = D₁D; DH = 2·D₁D = 32 cm; D′H = 80 − 32 = 48 cm."],
+["* Khối gỗ hình chóp tứ giác đều S.ABCD có tất cả các cạnh bằng 8 dm. Mặt phẳng (α) song song với đáy cắt SA, SB, SC, SD tại M, N, P, Q với SM = 3MA. Tính diện tích mặt cắt MNPQ (dm²).","36","SM/SA = 3/4 nên MNPQ là hình vuông cạnh (3/4)·8 = 6; diện tích 36."]);
+XM1.m[0]=["* Giá trị của biểu thức sin(π/12)·cos(π/4) + cos(π/12)·sin(π/4) bằng:",["√3/2","1/2","√2/2","1"],0,"Công thức cộng: sin(π/12 + π/4) = sin(π/3) = √3/2."];
+XM1.m[3]=["Hình chóp S.ABCD có đáy là hình bình hành tâm O; M là trung điểm của SC. Khẳng định nào sau đây đúng?",["OM ∥ (SAB)","OM ∥ (SBC)","OM ∥ (SCD)","OM ∥ (ABCD)"],0,"OM là đường trung bình của tam giác SAC nên OM ∥ SA, SA nằm trong (SAB) và OM không nằm trong (SAB)."];
+XM1.m[10]=["* Chiều cao (cm) của 40 học sinh: [150;155): 4; [155;160): 12; [160;165): 16; [165;170): 8. Tứ phân vị thứ nhất Q₁ là:",["156,5","157,5","158","157"],1,"n/4 = 10; tần số tích lũy 4, 16 nên nhóm [155; 160): Q₁ = 155 + (10 − 4)/12·5 = 157,5."];
+XM1.d[0]=["* Cho hàm số y = 3sin x − 4cos x.",[["Giá trị lớn nhất của hàm số là 5.",1,"y = 5·sin(x − φ) vì √(3² + 4²) = 5."],["Giá trị nhỏ nhất của hàm số là −5.",1,"y = 5sin(x − φ) ≥ −5."],["Phương trình y = 5 có nghiệm.",1,"5 thuộc tập giá trị [−5; 5]."],["Phương trình y = 6 có nghiệm.",0,"6 > 5 nên vô nghiệm."]]];
+XM1.s[0]=["Số nghiệm của phương trình sin x = −1/2 trên đoạn [0; 4π] là bao nhiêu?","4","Trên [0; 2π]: x = 7π/6, 11π/6; cộng thêm 2π: 19π/6, 23π/6 (đều nhỏ hơn 4π). Tổng 4 nghiệm."];
+XM1.s[1]=["Một chiếc thang gỗ có 15 thanh bậc; thanh dưới cùng dài 70 cm và mỗi thanh sau ngắn hơn thanh ngay dưới nó 2 cm. Tổng chiều dài (cm) của 15 thanh bậc là bao nhiêu?","840","Thanh trên cùng: 70 − 14·2 = 42; S₁₅ = 15(70 + 42)/2 = 840."];
+XM2.m[0]=["* Chu kì tuần hoàn của hàm số y = sin²x là:",["π","2π","π/2","3π"],0,"sin²x = (1 − cos 2x)/2, chu kì 2π/2 = π."];
+XM2.m[3]=["Cấp số nhân (uₙ) có u₁ = 2, công bội q = 3. Số 486 là số hạng thứ mấy?",["5","6","7","8"],1,"2·3ⁿ⁻¹ = 486 ⇒ 3ⁿ⁻¹ = 243 = 3⁵ ⇒ n = 6."];
+XM2.d[0]=["Thời gian chờ thanh toán (phút) của 40 khách tại siêu thị: [0;10): 4; [10;20): 12; [20;30): 16; [30;40): 8.",[["Nhóm chứa trung vị là [20; 30).",1,"n/2 = 20; tần số tích lũy 4, 16, 32, 40."],["Trung vị bằng 22,5 phút.",1,"Me = 20 + (20 − 16)/16·10 = 22,5."],["Số trung bình bằng 22 phút.",1,"x̄ = (5·4 + 15·12 + 25·16 + 35·8)/40 = 880/40 = 22."],["Tứ phân vị thứ nhất bằng 14 phút.",0,"Q₁ = 10 + (10 − 4)/12·10 = 15."]]];
+XM2.s[1]=["* Ba số hạng liên tiếp của một cấp số cộng có tổng bằng 27 và tích bằng 693, công sai dương. Tìm số lớn nhất trong ba số đó.","11","Gọi ba số 9 − d, 9, 9 + d: 9(81 − d²) = 693 ⇒ d² = 4 ⇒ d = 2; số lớn nhất là 11."];
+XM2.s[5]=["Chiều cao (cm) của 50 cây giống: [10;20): 5; [20;30): 15; [30;40): 20; [40;50): 10. Tính chiều cao trung bình (cm).","32","x̄ = (15·5 + 25·15 + 35·20 + 45·10)/50 = 1600/50 = 32."];
+XM3.m[0]=["Thời gian (phút) khách chờ thanh toán: [0;10): 6; [10;20): 10; [20;30): 14; [30;40): 10. Tứ phân vị thứ nhất Q₁ bằng:",["13","14","15","16"],1,"n/4 = 10; tần số tích lũy 6, 16 nên nhóm [10; 20): Q₁ = 10 + (10 − 6)/10·10 = 14."];
+XM3.m[5]=["* Giá trị lớn nhất của hàm số y = √3·sin x + cos x là:",["2","√3 + 1","4","√2"],0,"y = 2sin(x + π/6) ⇒ y ≤ 2."];
+XM3.m[6]=["Hình chóp S.ABCD có đáy là hình thang với đáy lớn AD, AD = 2BC; I là trung điểm của AD. Khẳng định nào sau đây đúng?",["Tứ giác ABCI là hình bình hành","BC cắt mặt phẳng (SAD)","CD ∥ (SAB)","AB ∥ (SCD)"],0,"AI = BC và AI ∥ BC nên ABCI là hình bình hành."];
+XM3.d[1]=["Cho tứ diện ABCD. Gọi M, N, P lần lượt là trung điểm của AB, AC, AD.",[["MN ∥ BC.",1,"MN là đường trung bình của tam giác ABC."],["(MNP) ∥ (BCD).",1,"MN ∥ BC và MP ∥ BD."],["MN = BC/2.",1,"Đường trung bình bằng nửa cạnh đáy."],["Diện tích tam giác MNP bằng một nửa diện tích tam giác BCD.",0,"Tỉ số đồng dạng 1/2 nên diện tích bằng 1/4."]]];
+XM3.s[0]=["* Hình chóp S.ABCD có đáy là hình bình hành với diện tích 50. M thuộc SA sao cho SM/SA = 2/5. Mặt phẳng (α) đi qua M và song song với (ABCD) cắt SB, SC, SD tại N, P, Q. Tính diện tích MNPQ.","8","Tỉ số đồng dạng 2/5 nên diện tích bằng (4/25)·50 = 8."];
+const sv=safe(()=>JSON.parse(localStorage.getItem("toan11hk1:user")||"null"),null);
+if(sv&&sv.name){$("nm").value=sv.name;$("cl").value=sv.cls||"";if(sv.school)$("sc").value=sv.school}
+</script></body></html>
